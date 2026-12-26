@@ -334,7 +334,7 @@ const APP_DOWNLOAD = "COLOQUE_SEU_LINK_AQUI.apk";
 // DOWNLOAD
 function downloadApp() {
 
-    if (APP_DOWNLOAD === "https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file?dkey=7vdcuezphi6&r=1629") {
+    if (APP_DOWNLOAD === "https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file") {
         alert("O link do aplicativo ainda não foi configurado.");
         return;
     }
