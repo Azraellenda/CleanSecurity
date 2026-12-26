@@ -474,7 +474,7 @@ https://seudominio.com/aplicativo.apk
 O ENDEREÇO PRECISA SER VÁLIDO.
 */
 
-const APP_DOWNLOAD = "COLOQUE_SEU_LINK_AQUI";
+const APP_DOWNLOAD = "https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file";
 
 
 /* ==================================
