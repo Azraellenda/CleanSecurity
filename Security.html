@@ -23,13 +23,15 @@ body {
     overflow-x: hidden;
 }
 
+/* FUNDO ANIMADO */
+
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     background:
-        linear-gradient(rgba(0,255,180,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,255,180,.04) 1px, transparent 1px);
+    linear-gradient(rgba(0,255,180,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,180,.035) 1px, transparent 1px);
     background-size: 35px 35px;
     animation: grid 15s linear infinite;
     pointer-events: none;
@@ -46,7 +48,7 @@ body::before {
     height: 300px;
     background: #00ffae;
     filter: blur(150px);
-    opacity: .13;
+    opacity: .12;
     top: 30%;
     left: 50%;
     transform: translateX(-50%);
@@ -55,9 +57,10 @@ body::before {
 }
 
 header {
-    padding: 25px 15px;
+    padding: 25px 20px;
     display: flex;
     justify-content: center;
+    align-items: center;
     border-bottom: 1px solid #00ffae25;
 }
 
@@ -76,14 +79,14 @@ main {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 35px 20px;
+    padding: 30px 20px;
 }
 
 .status {
     color: #00ffae;
     font-size: 11px;
     letter-spacing: 4px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
     animation: blink 2s infinite;
 }
 
@@ -91,19 +94,11 @@ main {
     50% { opacity: .3; }
 }
 
-.shield-container {
-    position: relative;
-    width: 170px;
-    height: 180px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+/* ESCUDO */
 
 .shield {
-    width: 130px;
-    height: 150px;
-    background: #00ffae0c;
+    width: 145px;
+    height: 165px;
     border: 2px solid #00ffae;
     clip-path: polygon(
         50% 0%,
@@ -117,37 +112,15 @@ main {
     justify-content: center;
     align-items: center;
     font-size: 65px;
-    animation: pulse 3s infinite ease-in-out;
+    color: #00ffae;
+    background: #00ffae0c;
     filter: drop-shadow(0 0 20px #00ffae);
-}
-
-.ring {
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border: 1px solid #00ffae60;
-    border-radius: 50%;
-    animation: rotate 8s linear infinite;
-}
-
-.ring::after {
-    content: "";
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    background: #00ffae;
-    border-radius: 50%;
-    top: 10px;
-    left: 50%;
-    box-shadow: 0 0 15px #00ffae;
-}
-
-@keyframes rotate {
-    to { transform: rotate(360deg); }
+    animation: pulse 3s infinite ease-in-out;
+    position: relative;
 }
 
 @keyframes pulse {
-    0%, 100% { transform: scale(1); }
+    0%,100% { transform: scale(1); }
     50% { transform: scale(1.08); }
 }
 
@@ -202,13 +175,13 @@ h1 span {
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.90);
+    background: rgba(0,0,0,.88);
     backdrop-filter: blur(15px);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    z-index: 100;
+    z-index: 10;
 }
 
 .modal-content {
@@ -235,7 +208,7 @@ h1 span {
 }
 
 .modal-icon {
-    font-size: 50px;
+    font-size: 48px;
     margin-bottom: 20px;
     filter: drop-shadow(0 0 15px #00ffae);
 }
@@ -279,7 +252,6 @@ button {
 .download:disabled {
     opacity: .7;
     cursor: wait;
-    transform: none;
 }
 
 .cancel {
@@ -307,10 +279,19 @@ footer {
 }
 
 @media(max-width: 480px) {
-    .logo { font-size: 18px; }
-    .features { gap: 8px; }
-    .feature { font-size: 9px; }
+    .logo {
+        font-size: 18px;
+    }
+
+    .features {
+        gap: 8px;
+    }
+
+    .feature {
+        font-size: 9px;
+    }
 }
+
 </style>
 </head>
 
@@ -328,21 +309,14 @@ footer {
         ● SISTEMA DE SEGURANÇA ATIVO
     </div>
 
-    <div class="shield-container">
-        <div class="ring"></div>
-        <div class="shield">🛡️</div>
-    </div>
+    <div class="shield">🛡</div>
 
-    <h1>
-        PROTEÇÃO <span>ABSOLUTA</span>
-    </h1>
+    <h1>PROTEÇÃO <span>ABSOLUTA</span></h1>
 
     <p class="description">
         Sua vida digital merece uma proteção extraordinária.
-
         Defenda seus dados, preserve sua privacidade e mantenha
         suas informações protegidas contra ameaças digitais.
-
         A segurança começa com uma escolha inteligente.
     </p>
 
@@ -350,7 +324,6 @@ footer {
         <div class="feature">◈ SEGURANÇA DIGITAL</div>
         <div class="feature">◈ PRIVACIDADE</div>
         <div class="feature">◈ PROTEÇÃO DE DADOS</div>
-        <div class="feature">◈ DEFESA INTELIGENTE</div>
     </div>
 
     <div class="phrase" id="phrase">
@@ -360,9 +333,7 @@ footer {
 </main>
 
 <footer>
-    CYBER SHIELD © 2026
-    <br><br>
-    PROTEGENDO SEU MUNDO DIGITAL
+    CYBER SHIELD © 2026 — PROTEGENDO SEU MUNDO DIGITAL
 </footer>
 
 <!-- JANELA DE DOWNLOAD -->
@@ -377,11 +348,11 @@ footer {
 
         <p>
             Uma nova camada de proteção digital está disponível.
-
             Conheça o CYBER SHIELD e tenha acesso às ferramentas
             de segurança do aplicativo.
 
             <br><br>
+
             Deseja baixar o aplicativo agora?
         </p>
 
@@ -421,11 +392,11 @@ footer {
    CONFIGURAÇÃO DO DOWNLOAD
 ===================================== */
 
-// Link de compartilhamento original do MediaFire.
-// Este endereço abre a página do arquivo.
+// Endereço direto identificado na página do MediaFire.
+// O endereço pode expirar ou ser alterado pelo servidor.
 
 const APP_DOWNLOAD =
-    "https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file";
+"https://download1650.mediafire.com/e30f2rs3araghClE-G-zNwfTdVepoSdyWWWocaYMEaLGbp0rkikSW5J9aO0j_b11sRFoiKJEb8Q29B1Bbwa3l9lW91UsLDUBVF5LaNAASPjbySwoxVa892csjF_AxvaY97h6EGgmH_zQsUD1J2abyOci_58Cbd9_6EKZ_gNTyg/mf5r4jb4tch2czk/Clean%2BSecurity.apk";
 
 
 /* =====================================
@@ -437,44 +408,45 @@ function downloadApp() {
     const button = document.getElementById("downloadButton");
     const message = document.getElementById("downloadMessage");
 
-    let url;
-
     try {
 
-        url = new URL(APP_DOWNLOAD);
+        const url = new URL(APP_DOWNLOAD);
 
         if (
             url.protocol !== "https:" ||
-            url.hostname !== "www.mediafire.com"
+            !url.hostname.endsWith("mediafire.com")
         ) {
             throw new Error("Endereço inválido");
         }
 
+        button.disabled = true;
+        button.textContent = "INICIANDO DOWNLOAD...";
+
+        message.textContent =
+            "Conectando ao servidor de download...";
+
+        /*
+          Redireciona diretamente para o endereço
+          de download fornecido pelo MediaFire.
+        */
+
+        window.location.assign(url.href);
+
     } catch (error) {
 
-        message.textContent = "Endereço de download inválido.";
-        return;
+        button.disabled = false;
+        button.textContent = "↓ PERMITIR DOWNLOAD";
 
+        message.textContent =
+            "Não foi possível iniciar o download. Tente novamente.";
+
+        console.error("Erro no download:", error);
     }
-
-    button.disabled = true;
-    button.textContent = "ABRINDO DOWNLOAD...";
-
-    message.textContent =
-        "Redirecionando para a página do arquivo no MediaFire...";
-
-    /*
-       Redireciona a própria página.
-       Isso evita depender de uma nova aba,
-       que pode ser bloqueada pelo navegador.
-    */
-
-    window.location.assign(url.href);
 }
 
 
 /* =====================================
-   FECHAR MODAL
+   FECHAR JANELA
 ===================================== */
 
 function closeModal() {
@@ -487,7 +459,7 @@ function closeModal() {
 
 
 /* =====================================
-   FRASES ANIMADAS EM LOOP
+   FRASES ANIMADAS
 ===================================== */
 
 const phrases = [
@@ -496,8 +468,7 @@ const phrases = [
     "Seus dados merecem proteção inteligente.",
     "Privacidade não é luxo. É segurança.",
     "Sua tranquilidade começa com proteção.",
-    "Defenda seu mundo. Proteja seu futuro.",
-    "A tecnologia evolui. Sua proteção também."
+    "Defenda seu mundo. Proteja seu futuro."
 ];
 
 let index = 0;
@@ -521,7 +492,7 @@ setInterval(() => {
 
 
 /* =====================================
-   EXIBIR MODAL AO ENTRAR NA PÁGINA
+   EXIBIR MODAL AO ENTRAR
 ===================================== */
 
 window.addEventListener("load", () => {
