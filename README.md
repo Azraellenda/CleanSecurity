@@ -421,8 +421,8 @@ footer {
    CONFIGURAÇÃO DO DOWNLOAD
 ===================================== */
 
-// Link de compartilhamento do MediaFire.
-// Ele abre a página do arquivo para iniciar o download.
+// Link de compartilhamento original do MediaFire.
+// Este endereço abre a página do arquivo.
 
 const APP_DOWNLOAD =
     "https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file";
@@ -437,61 +437,39 @@ function downloadApp() {
     const button = document.getElementById("downloadButton");
     const message = document.getElementById("downloadMessage");
 
-    if (!APP_DOWNLOAD) {
-        message.textContent = "Link de download não configurado.";
-        return;
-    }
-
     let url;
 
     try {
+
         url = new URL(APP_DOWNLOAD);
 
         if (
-            url.protocol !== "https:" &&
-            url.protocol !== "http:"
+            url.protocol !== "https:" ||
+            url.hostname !== "www.mediafire.com"
         ) {
-            throw new Error("Protocolo inválido");
+            throw new Error("Endereço inválido");
         }
 
     } catch (error) {
+
         message.textContent = "Endereço de download inválido.";
         return;
+
     }
 
     button.disabled = true;
     button.textContent = "ABRINDO DOWNLOAD...";
 
     message.textContent =
-        "Abrindo a página segura de download do MediaFire...";
+        "Redirecionando para a página do arquivo no MediaFire...";
 
     /*
-       Tenta abrir o MediaFire em uma nova aba.
-       Como a chamada acontece diretamente no clique,
-       a chance de bloqueio do navegador é reduzida.
+       Redireciona a própria página.
+       Isso evita depender de uma nova aba,
+       que pode ser bloqueada pelo navegador.
     */
 
-    const newTab = window.open(
-        url.href,
-        "_blank",
-        "noopener,noreferrer"
-    );
-
-    /*
-       Se o navegador bloquear a nova aba,
-       usa a própria página para redirecionar.
-    */
-
-    if (!newTab) {
-        window.location.assign(url.href);
-        return;
-    }
-
-    message.textContent =
-        "Página aberta! Toque em DOWNLOAD no MediaFire para baixar o APK.";
-
-    button.disabled = false;
-    button.textContent = "↓ ABRIR DOWNLOAD NOVAMENTE";
+    window.location.assign(url.href);
 }
 
 
@@ -533,8 +511,10 @@ setInterval(() => {
     phrase.style.opacity = 0;
 
     setTimeout(() => {
+
         phrase.textContent = phrases[index];
         phrase.style.opacity = 1;
+
     }, 400);
 
 }, 3000);
