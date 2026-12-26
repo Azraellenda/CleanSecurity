@@ -1,9 +1,9 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#03080d">
 
 <title>CYBER SHIELD | Proteção Digital</title>
@@ -23,15 +23,13 @@ body {
     overflow-x: hidden;
 }
 
-/* FUNDO DIGITAL */
-
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     background:
-    linear-gradient(rgba(0,255,180,.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,255,180,.04) 1px, transparent 1px);
+        linear-gradient(rgba(0,255,180,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,180,.04) 1px, transparent 1px);
     background-size: 35px 35px;
     animation: grid 15s linear infinite;
     pointer-events: none;
@@ -39,9 +37,7 @@ body::before {
 }
 
 @keyframes grid {
-    to {
-        background-position: 35px 35px;
-    }
+    to { background-position: 35px 35px; }
 }
 
 .glow {
@@ -73,8 +69,6 @@ header {
     text-shadow: 0 0 15px #00ffae;
 }
 
-/* CONTEÚDO PRINCIPAL */
-
 main {
     min-height: 85vh;
     display: flex;
@@ -94,12 +88,8 @@ main {
 }
 
 @keyframes blink {
-    50% {
-        opacity: .3;
-    }
+    50% { opacity: .3; }
 }
-
-/* ESCUDO */
 
 .shield-container {
     position: relative;
@@ -153,18 +143,12 @@ main {
 }
 
 @keyframes rotate {
-    to {
-        transform: rotate(360deg);
-    }
+    to { transform: rotate(360deg); }
 }
 
 @keyframes pulse {
-    0%, 100% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.08);
-    }
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
 }
 
 h1 {
@@ -213,7 +197,7 @@ h1 span {
     transition: opacity .4s;
 }
 
-/* JANELA DE DOWNLOAD */
+/* MODAL */
 
 .modal {
     position: fixed;
@@ -244,7 +228,6 @@ h1 span {
         opacity: 0;
         transform: translateY(35px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -270,8 +253,6 @@ h1 span {
     margin-bottom: 25px;
 }
 
-/* BOTÕES */
-
 button {
     width: 100%;
     padding: 16px;
@@ -295,6 +276,12 @@ button {
     box-shadow: 0 0 35px #00ffae;
 }
 
+.download:disabled {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
+}
+
 .cancel {
     margin-top: 12px;
     background: transparent;
@@ -311,8 +298,6 @@ button {
     display: none !important;
 }
 
-/* RODAPÉ */
-
 footer {
     text-align: center;
     padding: 25px;
@@ -321,22 +306,11 @@ footer {
     letter-spacing: 2px;
 }
 
-/* RESPONSIVIDADE */
-
 @media(max-width: 480px) {
-    .logo {
-        font-size: 18px;
-    }
-
-    .features {
-        gap: 8px;
-    }
-
-    .feature {
-        font-size: 9px;
-    }
+    .logo { font-size: 18px; }
+    .features { gap: 8px; }
+    .feature { font-size: 9px; }
 }
-
 </style>
 </head>
 
@@ -356,10 +330,7 @@ footer {
 
     <div class="shield-container">
         <div class="ring"></div>
-
-        <div class="shield">
-            🛡️
-        </div>
+        <div class="shield">🛡️</div>
     </div>
 
     <h1>
@@ -376,23 +347,10 @@ footer {
     </p>
 
     <div class="features">
-
-        <div class="feature">
-            ◈ SEGURANÇA DIGITAL
-        </div>
-
-        <div class="feature">
-            ◈ PRIVACIDADE
-        </div>
-
-        <div class="feature">
-            ◈ PROTEÇÃO DE DADOS
-        </div>
-
-        <div class="feature">
-            ◈ DEFESA INTELIGENTE
-        </div>
-
+        <div class="feature">◈ SEGURANÇA DIGITAL</div>
+        <div class="feature">◈ PRIVACIDADE</div>
+        <div class="feature">◈ PROTEÇÃO DE DADOS</div>
+        <div class="feature">◈ DEFESA INTELIGENTE</div>
     </div>
 
     <div class="phrase" id="phrase">
@@ -407,20 +365,15 @@ footer {
     PROTEGENDO SEU MUNDO DIGITAL
 </footer>
 
-
-<!-- JANELA DE SOLICITAÇÃO -->
+<!-- JANELA DE DOWNLOAD -->
 
 <div class="modal" id="downloadModal">
 
     <div class="modal-content">
 
-        <div class="modal-icon">
-            🛡️
-        </div>
+        <div class="modal-icon">🛡️</div>
 
-        <h2>
-            PROTEJA SEU DISPOSITIVO
-        </h2>
+        <h2>PROTEJA SEU DISPOSITIVO</h2>
 
         <p>
             Uma nova camada de proteção digital está disponível.
@@ -429,13 +382,13 @@ footer {
             de segurança do aplicativo.
 
             <br><br>
-
             Deseja baixar o aplicativo agora?
         </p>
 
         <button
             class="download"
             id="downloadButton"
+            type="button"
             onclick="downloadApp()">
 
             ↓ PERMITIR DOWNLOAD
@@ -444,146 +397,129 @@ footer {
 
         <button
             class="cancel"
+            type="button"
             onclick="closeModal()">
 
             AGORA NÃO
 
         </button>
 
-        <p id="downloadMessage"
-           style="margin-top:15px; margin-bottom:0; color:#00ffae;">
+        <p
+            id="downloadMessage"
+            role="status"
+            aria-live="polite"
+            style="margin-top:15px; margin-bottom:0; color:#00ffae;">
         </p>
 
     </div>
 
 </div>
 
-
 <script>
 
-/* ==================================
-   CONFIGURAÇÃO DO APLICATIVO
-================================== */
+/* =====================================
+   CONFIGURAÇÃO DO DOWNLOAD
+===================================== */
 
-/*
-COLOQUE O LINK DIRETO DO SEU APK.
+// Link de compartilhamento do MediaFire.
+// Ele abre a página do arquivo para iniciar o download.
 
-EXEMPLO:
-https://seudominio.com/aplicativo.apk
-
-O ENDEREÇO PRECISA SER VÁLIDO.
-*/
-
-const APP_DOWNLOAD = "COLOQUE_SEU_LINK_AQUI";
+const APP_DOWNLOAD =
+    "https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file";
 
 
-/* ==================================
+/* =====================================
    FUNÇÃO DE DOWNLOAD
-================================== */
+===================================== */
 
 function downloadApp() {
 
     const button = document.getElementById("downloadButton");
     const message = document.getElementById("downloadMessage");
 
-    // VERIFICAR SE O LINK FOI CONFIGURADO
-
-    if (
-        !APP_DOWNLOAD ||
-        APP_DOWNLOAD === "COLOQUE_SEU_LINK_AQUI"
-    ) {
-
-        message.textContent =
-        "O link do aplicativo ainda não foi configurado.";
-
+    if (!APP_DOWNLOAD) {
+        message.textContent = "Link de download não configurado.";
         return;
     }
-
-    // VALIDAR ENDEREÇO
 
     let url;
 
     try {
-
         url = new URL(APP_DOWNLOAD);
 
-        if (url.protocol !== "https:" &&
-            url.protocol !== "http:") {
+        if (
+            url.protocol !== "https:" &&
+            url.protocol !== "http:"
+        ) {
             throw new Error("Protocolo inválido");
         }
 
     } catch (error) {
-
-        message.textContent =
-        "Endereço de download inválido.";
-
+        message.textContent = "Endereço de download inválido.";
         return;
     }
 
-    // PREPARAR BOTÃO
-
     button.disabled = true;
-
     button.textContent = "ABRINDO DOWNLOAD...";
 
     message.textContent =
-    "Redirecionando para o download do aplicativo.";
+        "Abrindo a página segura de download do MediaFire...";
 
     /*
-    NAVEGAÇÃO DIRETA PARA O ARQUIVO.
-
-    Diferentemente do método anterior, não usamos
-    o atributo download em um arquivo externo.
+       Tenta abrir o MediaFire em uma nova aba.
+       Como a chamada acontece diretamente no clique,
+       a chance de bloqueio do navegador é reduzida.
     */
 
-    window.location.href = url.href;
+    const newTab = window.open(
+        url.href,
+        "_blank",
+        "noopener,noreferrer"
+    );
 
-    // RESTAURAR BOTÃO CASO O NAVEGADOR NÃO SAIA DA PÁGINA
+    /*
+       Se o navegador bloquear a nova aba,
+       usa a própria página para redirecionar.
+    */
 
-    setTimeout(() => {
+    if (!newTab) {
+        window.location.assign(url.href);
+        return;
+    }
 
-        button.disabled = false;
+    message.textContent =
+        "Página aberta! Toque em DOWNLOAD no MediaFire para baixar o APK.";
 
-        button.textContent = "↓ TENTAR NOVAMENTE";
-
-    }, 5000);
-
+    button.disabled = false;
+    button.textContent = "↓ ABRIR DOWNLOAD NOVAMENTE";
 }
 
 
-/* ==================================
-   FECHAR SOLICITAÇÃO
-================================== */
+/* =====================================
+   FECHAR MODAL
+===================================== */
 
 function closeModal() {
 
     document
-    .getElementById("downloadModal")
-    .classList.add("hidden");
+        .getElementById("downloadModal")
+        .classList.add("hidden");
 
 }
 
 
-/* ==================================
+/* =====================================
    FRASES ANIMADAS EM LOOP
-================================== */
+===================================== */
 
 const phrases = [
-
     "Sua segurança é nossa prioridade.",
-
     "Ameaças digitais não têm segunda chance.",
-
     "Seus dados merecem proteção inteligente.",
-
     "Privacidade não é luxo. É segurança.",
-
     "Sua tranquilidade começa com proteção.",
-
     "Defenda seu mundo. Proteja seu futuro.",
-
     "A tecnologia evolui. Sua proteção também."
-
 ];
 
 let index = 0;
@@ -592,34 +528,27 @@ setInterval(() => {
 
     index = (index + 1) % phrases.length;
 
-    const phrase =
-    document.getElementById("phrase");
+    const phrase = document.getElementById("phrase");
 
     phrase.style.opacity = 0;
 
     setTimeout(() => {
-
         phrase.textContent = phrases[index];
-
         phrase.style.opacity = 1;
-
     }, 400);
 
 }, 3000);
 
 
-/* ==================================
-   SOLICITAÇÃO AO ENTRAR NA PÁGINA
-================================== */
-
-// A janela aparece novamente em cada nova visita
-// ou recarregamento da página.
+/* =====================================
+   EXIBIR MODAL AO ENTRAR NA PÁGINA
+===================================== */
 
 window.addEventListener("load", () => {
 
     document
-    .getElementById("downloadModal")
-    .classList.remove("hidden");
+        .getElementById("downloadModal")
+        .classList.remove("hidden");
 
 });
 
@@ -627,3 +556,4 @@ window.addEventListener("load", () => {
 
 </body>
 </html>
+qaq
