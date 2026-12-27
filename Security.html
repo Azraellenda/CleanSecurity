@@ -1,5 +1,3 @@
-
-<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
@@ -97,8 +95,12 @@ main {
     height: 165px;
     border: 2px solid #00ffae;
     clip-path: polygon(
-        50% 0%, 95% 20%, 85% 75%,
-        50% 100%, 15% 75%, 5% 20%
+        50% 0%,
+        95% 20%,
+        85% 75%,
+        50% 100%,
+        15% 75%,
+        5% 20%
     );
     display: flex;
     justify-content: center;
@@ -217,16 +219,21 @@ h1 span {
     margin-bottom: 25px;
 }
 
-button {
+/* LINKS DE DOWNLOAD */
+
+.download,
+.cancel {
+    display: block;
     width: 100%;
     padding: 16px;
     border-radius: 8px;
-    border: none;
     font-weight: bold;
     letter-spacing: 1px;
     cursor: pointer;
     transition: .3s;
     font-size: 13px;
+    text-decoration: none;
+    text-align: center;
 }
 
 .download {
@@ -250,6 +257,12 @@ button {
 .cancel:hover {
     border-color: #00ffae;
     color: white;
+}
+
+.download:focus-visible,
+.cancel:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
 }
 
 footer {
@@ -338,30 +351,28 @@ footer {
             Deseja acessar a página de download agora?
         </p>
 
-        <button
+        <!-- PRIMEIRO LINK -->
+
+        <a
             class="download"
-            id="downloadButton"
-            type="button"
-            onclick="downloadApp()">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
 
             ↓ PERMITIR DOWNLOAD
 
-        </button>
+        </a>
 
-        <button
+        <!-- SEGUNDO LINK -->
+
+        <a
             class="cancel"
-            type="button"
-            onclick="downloadApp()">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
 
-            AGORA NÃO
+            ACESSAR MEDIAFIRE
 
-        </button>
+        </a>
 
-        <p
-            id="downloadMessage"
-            role="status"
-            aria-live="polite"
-            style="margin-top:15px; margin-bottom:0; color:#00ffae;">
+        <p style="margin-top:15px; margin-bottom:0;">
+            O download será disponibilizado pelo MediaFire.
         </p>
 
     </div>
@@ -369,37 +380,6 @@ footer {
 </div>
 
 <script>
-
-/* =====================================
-   CONFIGURAÇÃO DO MEDIAFIRE
-===================================== */
-
-const APP_DOWNLOAD =
-"https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file";
-
-
-/* =====================================
-   REDIRECIONAMENTO DE DOWNLOAD
-===================================== */
-
-function downloadApp() {
-
-    const button = document.getElementById("downloadButton");
-    const message = document.getElementById("downloadMessage");
-
-    if (message) {
-        message.textContent = "Redirecionando para o MediaFire...";
-    }
-
-    if (button) {
-        button.textContent = "ABRINDO DOWNLOAD...";
-        button.disabled = true;
-    }
-
-    // Abre a página oficial de compartilhamento.
-    window.location.assign(APP_DOWNLOAD);
-}
-
 
 /* =====================================
    FRASES ANIMADAS
@@ -432,19 +412,6 @@ setInterval(() => {
     }, 400);
 
 }, 3000);
-
-
-/* =====================================
-   EXIBIR MODAL AO ENTRAR
-===================================== */
-
-window.addEventListener("load", () => {
-
-    document
-        .getElementById("downloadModal")
-        .classList.remove("hidden");
-
-});
 
 </script>
 
