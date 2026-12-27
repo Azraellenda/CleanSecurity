@@ -23,8 +23,6 @@ body {
     overflow-x: hidden;
 }
 
-/* FUNDO ANIMADO */
-
 body::before {
     content: "";
     position: fixed;
@@ -94,19 +92,13 @@ main {
     50% { opacity: .3; }
 }
 
-/* ESCUDO */
-
 .shield {
     width: 145px;
     height: 165px;
     border: 2px solid #00ffae;
     clip-path: polygon(
-        50% 0%,
-        95% 20%,
-        85% 75%,
-        50% 100%,
-        15% 75%,
-        5% 20%
+        50% 0%, 95% 20%, 85% 75%,
+        50% 100%, 15% 75%, 5% 20%
     );
     display: flex;
     justify-content: center;
@@ -116,7 +108,6 @@ main {
     background: #00ffae0c;
     filter: drop-shadow(0 0 20px #00ffae);
     animation: pulse 3s infinite ease-in-out;
-    position: relative;
 }
 
 @keyframes pulse {
@@ -249,11 +240,6 @@ button {
     box-shadow: 0 0 35px #00ffae;
 }
 
-.download:disabled {
-    opacity: .7;
-    cursor: wait;
-}
-
 .cancel {
     margin-top: 12px;
     background: transparent;
@@ -264,10 +250,6 @@ button {
 .cancel:hover {
     border-color: #00ffae;
     color: white;
-}
-
-.hidden {
-    display: none !important;
 }
 
 footer {
@@ -353,7 +335,7 @@ footer {
 
             <br><br>
 
-            Deseja baixar o aplicativo agora?
+            Deseja acessar a página de download agora?
         </p>
 
         <button
@@ -369,7 +351,7 @@ footer {
         <button
             class="cancel"
             type="button"
-            onclick="closeModal()">
+            onclick="downloadApp()">
 
             AGORA NÃO
 
@@ -389,18 +371,15 @@ footer {
 <script>
 
 /* =====================================
-   CONFIGURAÇÃO DO DOWNLOAD
+   CONFIGURAÇÃO DO MEDIAFIRE
 ===================================== */
 
-// Endereço direto identificado na página do MediaFire.
-// O endereço pode expirar ou ser alterado pelo servidor.
-
 const APP_DOWNLOAD =
-"https://download1650.mediafire.com/e30f2rs3araghClE-G-zNwfTdVepoSdyWWWocaYMEaLGbp0rkikSW5J9aO0j_b11sRFoiKJEb8Q29B1Bbwa3l9lW91UsLDUBVF5LaNAASPjbySwoxVa892csjF_AxvaY97h6EGgmH_zQsUD1J2abyOci_58Cbd9_6EKZ_gNTyg/mf5r4jb4tch2czk/Clean%2BSecurity.apk";
+"https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file";
 
 
 /* =====================================
-   FUNÇÃO DE DOWNLOAD
+   REDIRECIONAMENTO DE DOWNLOAD
 ===================================== */
 
 function downloadApp() {
@@ -408,53 +387,17 @@ function downloadApp() {
     const button = document.getElementById("downloadButton");
     const message = document.getElementById("downloadMessage");
 
-    try {
-
-        const url = new URL(APP_DOWNLOAD);
-
-        if (
-            url.protocol !== "https:" ||
-            !url.hostname.endsWith("mediafire.com")
-        ) {
-            throw new Error("Endereço inválido");
-        }
-
-        button.disabled = true;
-        button.textContent = "INICIANDO DOWNLOAD...";
-
-        message.textContent =
-            "Conectando ao servidor de download...";
-
-        /*
-          Redireciona diretamente para o endereço
-          de download fornecido pelo MediaFire.
-        */
-
-        window.location.assign(url.href);
-
-    } catch (error) {
-
-        button.disabled = false;
-        button.textContent = "↓ PERMITIR DOWNLOAD";
-
-        message.textContent =
-            "Não foi possível iniciar o download. Tente novamente.";
-
-        console.error("Erro no download:", error);
+    if (message) {
+        message.textContent = "Redirecionando para o MediaFire...";
     }
-}
 
+    if (button) {
+        button.textContent = "ABRINDO DOWNLOAD...";
+        button.disabled = true;
+    }
 
-/* =====================================
-   FECHAR JANELA
-===================================== */
-
-function closeModal() {
-
-    document
-        .getElementById("downloadModal")
-        .classList.add("hidden");
-
+    // Abre a página oficial de compartilhamento.
+    window.location.assign(APP_DOWNLOAD);
 }
 
 
@@ -507,4 +450,3 @@ window.addEventListener("load", () => {
 
 </body>
 </html>
-q
