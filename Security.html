@@ -1,7 +1,6 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,7 +9,6 @@
 <title>CYBER SHIELD | Proteção Digital</title>
 
 <style>
-
 * {
     margin: 0;
     padding: 0;
@@ -25,15 +23,13 @@ body {
     overflow-x: hidden;
 }
 
-/* FUNDO ANIMADO */
-
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     background:
-    linear-gradient(rgba(0,255,180,.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,255,180,.035) 1px, transparent 1px);
+        linear-gradient(rgba(0,255,180,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,180,.035) 1px, transparent 1px);
     background-size: 35px 35px;
     animation: grid 15s linear infinite;
     pointer-events: none;
@@ -41,9 +37,7 @@ body::before {
 }
 
 @keyframes grid {
-    to {
-        background-position: 35px 35px;
-    }
+    to { background-position: 35px 35px; }
 }
 
 .glow {
@@ -60,8 +54,6 @@ body::before {
     z-index: -1;
 }
 
-/* CABEÇALHO */
-
 header {
     padding: 25px 20px;
     display: flex;
@@ -77,8 +69,6 @@ header {
     color: #00ffae;
     text-shadow: 0 0 15px #00ffae;
 }
-
-/* CONTEÚDO */
 
 main {
     min-height: 85vh;
@@ -99,24 +89,16 @@ main {
 }
 
 @keyframes blink {
-    50% {
-        opacity: .3;
-    }
+    50% { opacity: .3; }
 }
-
-/* ESCUDO */
 
 .shield {
     width: 145px;
     height: 165px;
     border: 2px solid #00ffae;
     clip-path: polygon(
-        50% 0%,
-        95% 20%,
-        85% 75%,
-        50% 100%,
-        15% 75%,
-        5% 20%
+        50% 0%, 95% 20%, 85% 75%,
+        50% 100%, 15% 75%, 5% 20%
     );
     display: flex;
     justify-content: center;
@@ -129,13 +111,8 @@ main {
 }
 
 @keyframes pulse {
-    0%,100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.08);
-    }
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
 }
 
 h1 {
@@ -199,8 +176,6 @@ h1 span {
 }
 
 .modal-content {
-    position: relative;
-    z-index: 10000;
     width: 100%;
     max-width: 390px;
     padding: 35px 25px;
@@ -217,7 +192,6 @@ h1 span {
         opacity: 0;
         transform: translateY(35px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -243,13 +217,10 @@ h1 span {
     margin-bottom: 25px;
 }
 
-/* LINKS */
+/* BOTÕES */
 
 .download,
 .cancel {
-    position: relative;
-    z-index: 10001;
-    pointer-events: auto;
     display: block;
     width: 100%;
     padding: 16px;
@@ -261,16 +232,19 @@ h1 span {
     font-size: 13px;
     text-decoration: none;
     text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
 }
 
 .download {
     background: #00ffae;
     color: #00140c;
     box-shadow: 0 0 20px #00ffae50;
+    border: none;
 }
 
 .download:hover {
-    transform: scale(1.04);
+    transform: scale(1.03);
     box-shadow: 0 0 35px #00ffae;
 }
 
@@ -286,14 +260,6 @@ h1 span {
     color: white;
 }
 
-.download:focus-visible,
-.cancel:focus-visible {
-    outline: 2px solid white;
-    outline-offset: 4px;
-}
-
-/* RODAPÉ */
-
 footer {
     text-align: center;
     padding: 25px;
@@ -302,24 +268,11 @@ footer {
     letter-spacing: 2px;
 }
 
-/* RESPONSIVIDADE */
-
 @media(max-width: 480px) {
-
-    .logo {
-        font-size: 18px;
-    }
-
-    .features {
-        gap: 8px;
-    }
-
-    .feature {
-        font-size: 9px;
-    }
-
+    .logo { font-size: 18px; }
+    .features { gap: 8px; }
+    .feature { font-size: 9px; }
 }
-
 </style>
 </head>
 
@@ -349,19 +302,9 @@ footer {
     </p>
 
     <div class="features">
-
-        <div class="feature">
-            ◈ SEGURANÇA DIGITAL
-        </div>
-
-        <div class="feature">
-            ◈ PRIVACIDADE
-        </div>
-
-        <div class="feature">
-            ◈ PROTEÇÃO DE DADOS
-        </div>
-
+        <div class="feature">◈ SEGURANÇA DIGITAL</div>
+        <div class="feature">◈ PRIVACIDADE</div>
+        <div class="feature">◈ PROTEÇÃO DE DADOS</div>
     </div>
 
     <div class="phrase" id="phrase">
@@ -374,9 +317,9 @@ footer {
     CYBER SHIELD © 2026 — PROTEGENDO SEU MUNDO DIGITAL
 </footer>
 
-<!-- MODAL DE DOWNLOAD -->
+<!-- MODAL -->
 
-<div class="modal" id="downloadModal">
+<div class="modal">
 
     <div class="modal-content">
 
@@ -394,32 +337,26 @@ footer {
             Deseja acessar a página de download agora?
         </p>
 
-        <!-- BOTÃO PERMITIR -->
+        <!-- OS DOIS LINKS ABREM O MEDIAFIRE NA MESMA ABA -->
 
         <a
             class="download"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
-            target="_blank"
-            rel="noopener noreferrer">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
 
             ↓ PERMITIR DOWNLOAD
 
         </a>
 
-        <!-- BOTÃO AGORA NÃO -->
-
         <a
             class="cancel"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
-            target="_blank"
-            rel="noopener noreferrer">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
 
             AGORA NÃO
 
         </a>
 
         <p style="margin-top:15px; margin-bottom:0;">
-            Você será direcionado à página oficial do arquivo.
+            Você será direcionado ao MediaFire.
         </p>
 
     </div>
@@ -428,9 +365,7 @@ footer {
 
 <script>
 
-/* =====================================
-   FRASES ANIMADAS
-===================================== */
+/* FRASES ANIMADAS */
 
 const phrases = [
     "Sua segurança é nossa prioridade.",
@@ -444,7 +379,6 @@ const phrases = [
 let index = 0;
 
 setInterval(() => {
-
     index = (index + 1) % phrases.length;
 
     const phrase = document.getElementById("phrase");
@@ -454,10 +388,8 @@ setInterval(() => {
     phrase.style.opacity = 0;
 
     setTimeout(() => {
-
         phrase.textContent = phrases[index];
         phrase.style.opacity = 1;
-
     }, 400);
 
 }, 3000);
