@@ -320,7 +320,6 @@ footer {
 <!-- MODAL -->
 
 <div class="modal">
-
     <div class="modal-content">
 
         <div class="modal-icon">🛡️</div>
@@ -337,30 +336,33 @@ footer {
             Deseja acessar a página de download agora?
         </p>
 
-        <!-- OS DOIS LINKS ABREM O MEDIAFIRE NA MESMA ABA -->
+        <!-- PERMITIR -->
 
         <a
             class="download"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
+            target="_top">
 
             ↓ PERMITIR DOWNLOAD
 
         </a>
 
+        <!-- AGORA NÃO -->
+
         <a
             class="cancel"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
+            target="_top">
 
             AGORA NÃO
 
         </a>
 
         <p style="margin-top:15px; margin-bottom:0;">
-            Você será direcionado ao MediaFire.
+            Você será direcionado à página do MediaFire.
         </p>
 
     </div>
-
 </div>
 
 <script>
@@ -379,6 +381,7 @@ const phrases = [
 let index = 0;
 
 setInterval(() => {
+
     index = (index + 1) % phrases.length;
 
     const phrase = document.getElementById("phrase");
