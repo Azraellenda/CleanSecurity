@@ -1,4 +1,7 @@
+
+<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,6 +10,7 @@
 <title>CYBER SHIELD | Proteção Digital</title>
 
 <style>
+
 * {
     margin: 0;
     padding: 0;
@@ -20,6 +24,8 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
 }
+
+/* FUNDO ANIMADO */
 
 body::before {
     content: "";
@@ -35,7 +41,9 @@ body::before {
 }
 
 @keyframes grid {
-    to { background-position: 35px 35px; }
+    to {
+        background-position: 35px 35px;
+    }
 }
 
 .glow {
@@ -52,6 +60,8 @@ body::before {
     z-index: -1;
 }
 
+/* CABEÇALHO */
+
 header {
     padding: 25px 20px;
     display: flex;
@@ -67,6 +77,8 @@ header {
     color: #00ffae;
     text-shadow: 0 0 15px #00ffae;
 }
+
+/* CONTEÚDO */
 
 main {
     min-height: 85vh;
@@ -87,8 +99,12 @@ main {
 }
 
 @keyframes blink {
-    50% { opacity: .3; }
+    50% {
+        opacity: .3;
+    }
 }
+
+/* ESCUDO */
 
 .shield {
     width: 145px;
@@ -113,8 +129,13 @@ main {
 }
 
 @keyframes pulse {
-    0%,100% { transform: scale(1); }
-    50% { transform: scale(1.08); }
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
 }
 
 h1 {
@@ -174,10 +195,12 @@ h1 span {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    z-index: 10;
+    z-index: 9999;
 }
 
 .modal-content {
+    position: relative;
+    z-index: 10000;
     width: 100%;
     max-width: 390px;
     padding: 35px 25px;
@@ -194,6 +217,7 @@ h1 span {
         opacity: 0;
         transform: translateY(35px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -219,10 +243,13 @@ h1 span {
     margin-bottom: 25px;
 }
 
-/* LINKS DE DOWNLOAD */
+/* LINKS */
 
 .download,
 .cancel {
+    position: relative;
+    z-index: 10001;
+    pointer-events: auto;
     display: block;
     width: 100%;
     padding: 16px;
@@ -265,6 +292,8 @@ h1 span {
     outline-offset: 4px;
 }
 
+/* RODAPÉ */
+
 footer {
     text-align: center;
     padding: 25px;
@@ -273,7 +302,10 @@ footer {
     letter-spacing: 2px;
 }
 
+/* RESPONSIVIDADE */
+
 @media(max-width: 480px) {
+
     .logo {
         font-size: 18px;
     }
@@ -285,6 +317,7 @@ footer {
     .feature {
         font-size: 9px;
     }
+
 }
 
 </style>
@@ -316,9 +349,19 @@ footer {
     </p>
 
     <div class="features">
-        <div class="feature">◈ SEGURANÇA DIGITAL</div>
-        <div class="feature">◈ PRIVACIDADE</div>
-        <div class="feature">◈ PROTEÇÃO DE DADOS</div>
+
+        <div class="feature">
+            ◈ SEGURANÇA DIGITAL
+        </div>
+
+        <div class="feature">
+            ◈ PRIVACIDADE
+        </div>
+
+        <div class="feature">
+            ◈ PROTEÇÃO DE DADOS
+        </div>
+
     </div>
 
     <div class="phrase" id="phrase">
@@ -331,7 +374,7 @@ footer {
     CYBER SHIELD © 2026 — PROTEGENDO SEU MUNDO DIGITAL
 </footer>
 
-<!-- JANELA DE DOWNLOAD -->
+<!-- MODAL DE DOWNLOAD -->
 
 <div class="modal" id="downloadModal">
 
@@ -351,28 +394,32 @@ footer {
             Deseja acessar a página de download agora?
         </p>
 
-        <!-- PRIMEIRO LINK -->
+        <!-- BOTÃO PERMITIR -->
 
         <a
             class="download"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
+            target="_blank"
+            rel="noopener noreferrer">
 
             ↓ PERMITIR DOWNLOAD
 
         </a>
 
-        <!-- SEGUNDO LINK -->
+        <!-- BOTÃO AGORA NÃO -->
 
         <a
             class="cancel"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
+            target="_blank"
+            rel="noopener noreferrer">
 
-            ACESSAR MEDIAFIRE
+            AGORA NÃO
 
         </a>
 
         <p style="margin-top:15px; margin-bottom:0;">
-            O download será disponibilizado pelo MediaFire.
+            Você será direcionado à página oficial do arquivo.
         </p>
 
     </div>
@@ -401,6 +448,8 @@ setInterval(() => {
     index = (index + 1) % phrases.length;
 
     const phrase = document.getElementById("phrase");
+
+    if (!phrase) return;
 
     phrase.style.opacity = 0;
 
