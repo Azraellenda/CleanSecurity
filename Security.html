@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -174,6 +175,10 @@ h1 span {
     z-index: 9999;
 }
 
+.modal.hidden {
+    display: none;
+}
+
 .modal-content {
     width: 100%;
     max-width: 390px;
@@ -318,7 +323,8 @@ footer {
 
 <!-- MODAL -->
 
-<div class="modal">
+<div class="modal" id="downloadModal">
+
     <div class="modal-content">
 
         <div class="modal-icon">🛡️</div>
@@ -335,33 +341,33 @@ footer {
             Deseja acessar a página de download agora?
         </p>
 
-        <!-- PERMITIR -->
+        <!-- REDIRECIONAMENTO DIRETO PARA MEDIAFIRE -->
 
         <a
             class="download"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
-            target="_top">
+            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file">
 
-            ↓ PERMITIR DOWNLOAD
+            ↓ ACESSAR DOWNLOAD
 
         </a>
 
-        <!-- AGORA NÃO -->
+        <!-- FECHAR MODAL -->
 
-        <a
+        <button
             class="cancel"
-            href="https://www.mediafire.com/file/mf5r4jb4tch2czk/Clean_Security.apk/file"
-            target="_top">
+            id="cancelDownload"
+            type="button">
 
             AGORA NÃO
 
-        </a>
+        </button>
 
         <p style="margin-top:15px; margin-bottom:0;">
-            Você será direcionado à página do MediaFire.
+            Você será direcionado à página oficial do MediaFire.
         </p>
 
     </div>
+
 </div>
 
 <script>
@@ -395,6 +401,17 @@ setInterval(() => {
     }, 400);
 
 }, 3000);
+
+
+/* FECHAR MODAL SEM REDIRECIONAR */
+
+document.getElementById("cancelDownload")
+.addEventListener("click", function() {
+
+    document.getElementById("downloadModal")
+    .classList.add("hidden");
+
+});
 
 </script>
 
